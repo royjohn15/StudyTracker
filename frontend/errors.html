@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Journal - NEET PG</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📚</span>
+            <h2>NEET PG Tracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 Dashboard</a></li>
+            <li><a href="study.html">⏱️ Study Tracker</a></li>
+            <li><a href="schedule.html">📅 Schedule</a></li>
+            <li><a href="quiz.html">📝 Quiz Tracker</a></li>
+            <li><a href="errors.html" class="active">❌ Error Journal</a></li>
+            <li><a href="revisions.html">🔄 Revisions</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>Error Journal</h1>
+        </header>
+
+        <!-- Add Error Form -->
+        <div class="section">
+            <h2>Log Incorrect Question / Weak Area</h2>
+            <form id="error-form" class="form-grid">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="error-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="error-subject" required>
+                        <option value="">Select Subject</option>
+                        <option>Anatomy</option>
+                        <option>Physiology</option>
+                        <option>Biochemistry</option>
+                        <option>Pharmacology</option>
+                        <option>Pathology</option>
+                        <option>Microbiology</option>
+                        <option>Forensic Medicine</option>
+                        <option>ENT</option>
+                        <option>Ophthalmology</option>
+                        <option>Community Medicine</option>
+                        <option>Surgery</option>
+                        <option>Medicine</option>
+                        <option>OBG</option>
+                        <option>Pediatrics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic</label>
+                    <input type="text" id="error-topic" placeholder="e.g., Brachial Plexus" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Notes</label>
+                    <textarea id="error-note" rows="3" placeholder="What went wrong, key concept to remember..."></textarea>
+                </div>
+                <div class="form-group form-actions">
+                    <button type="submit" class="btn btn-primary">Add Entry</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filter -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Error Entries</h2>
+                <div class="filter-bar">
+                    <select id="filter-subject">
+                        <option value="">All Subjects</option>
+                        <option>Anatomy</option>
+                        <option>Physiology</option>
+                        <option>Biochemistry</option>
+                        <option>Pharmacology</option>
+                        <option>Pathology</option>
+                        <option>Microbiology</option>
+                    </select>
+                    <select id="filter-revised">
+                        <option value="">All</option>
+                        <option value="false">Not Revised</option>
+                        <option value="true">Revised</option>
+                    </select>
+                </div>
+            </div>
+            <div id="error-list" class="error-list"></div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/errors.js"></script>
+</body>
+</html>
